@@ -18,20 +18,29 @@ class CooperativeController {
     public function afficherInterventions() {
         $tracteurs = $this->model->getTracteurs();
         $chauffeurs = $this->model->getChauffeurs();
-    
+
         $this->app->render('interventions', [
             'tracteurs' => $tracteurs,
             'chauffeurs' => $chauffeurs
         ]);
     }
 
+        // Afficher la liste des interventions enregistrées
+    public function afficherListeInterventions() {
+        $interventions = $this->model->getListeInterventions();
+    
+        $this->app->render('liste-interventions', [
+            'interventions' => $interventions
+        ]);
+    }
+
     // Enregistrer une intervention
     public function enregistrerIntervention() {
         $donnees = $this->app->request()->data->getData();
-
+    
         try {
             $this->model->ajouterIntervention($donnees);
-            $this->app->redirect('/interventions?success=1');
+            $this->app->redirect('/liste-interventions?success=1');
         } catch (\Exception $e) {
             $this->app->redirect('/interventions?error=1');
         }

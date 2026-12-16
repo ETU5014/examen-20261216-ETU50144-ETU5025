@@ -52,14 +52,14 @@
 
                         <div class="mb-3">
                             <label class="form-label">ID du chauffeur :</label>
-                            <select name="chauffeur_id" class="form-select" required>
-    <option value="">Choisir un chauffeur</option>
-    <?php foreach ($chauffeurs as $chauffeur): ?>
-        <option value="<?= $chauffeur['id'] ?>">
-            <?= htmlspecialchars($chauffeur['nom'] . ' ' . $chauffeur['prenom']) ?>
-        </option>
-    <?php endforeach; ?>
-</select>
+                        <select name="chauffeur_id" class="form-select" required>
+                            <option value="">Choisir un chauffeur</option>
+                            <?php foreach ($chauffeurs as $chauffeur): ?>
+                            <option value="<?= $chauffeur['id'] ?>">
+                            <?= htmlspecialchars($chauffeur['nom'] . ' ' . $chauffeur['prenom']) ?>
+                            </option>
+                            <?php endforeach; ?>
+                        </select>
                         </div>
 
                         <div class="mb-3">

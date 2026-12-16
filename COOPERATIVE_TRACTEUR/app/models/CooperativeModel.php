@@ -258,4 +258,29 @@ class CooperativeModel {
 
         return $bilan;
     }
+
+    // Récupérer toutes les interventions enregistrées
+    public function getListeInterventions() {
+        $sql = "SELECT
+                    i.id,
+                    a.jour,
+                    t.immatriculation,
+                    c.nom || ' ' || c.prenom AS chauffeur,
+                    i.date_debut,
+                    i.date_fin,
+                    i.surface_hectares,
+                    i.recette,
+                    i.cout_gasoil,
+                    (i.recette - i.cout_gasoil) AS benefice
+                FROM interventions i
+                JOIN affectations a ON i.affectation_id = a.id
+                JOIN tracteurs t ON a.tracteur_id = t.id
+                JOIN chauffeurs c ON a.chauffeur_id = c.id
+                ORDER BY a.jour DESC, i.date_debut DESC";
+    
+        $req = $this->db->prepare($sql);
+        $req->execute();
+    
+        return $req->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

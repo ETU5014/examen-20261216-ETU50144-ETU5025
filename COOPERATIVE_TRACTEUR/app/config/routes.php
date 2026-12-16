@@ -42,4 +42,9 @@ $router->group('', function (Router $router) use ($app) {
         (new CooperativeController($app))->enregistrerParametres();
     });
 
+        // Historique des interventions
+    $router->get('/liste-interventions', function () use ($app) {
+        (new CooperativeController($app))->afficherListeInterventions();
+    });
+
 }, [SecurityHeadersMiddleware::class]);
