@@ -88,22 +88,7 @@ class CooperativeModel {
     // Consulter les activités d'une journée
     public function getActivitesJour($jour) {
 
-        $sql = "SELECT
-                    a.id AS affectation_id,
-                    a.jour,
-                    t.immatriculation,
-                    c.nom || ' ' || c.prenom AS chauffeur,
-                    SUM(i.surface_hectares) AS surface,
-                    SUM(i.recette) AS recette,
-                    SUM(i.cout_gasoil) AS gasoil,
-                    SUM(i.recette - i.cout_gasoil) AS benefice,
-                    t.recette_minimum
-                FROM affectations a
-                JOIN tracteurs t ON a.tracteur_id = t.id
-                JOIN chauffeurs c ON a.chauffeur_id = c.id
-                JOIN interventions i ON i.affectation_id = a.id
-                WHERE a.jour = ?
-                GROUP BY a.id";
+        $sql = "SELECT a.id AS affectation_id,a.jour,t.immatriculation,c.nom || ' ' || c.prenom AS chauffeur,SUM(i.surface_hectares) AS surface,SUM(i.recette) AS recette,SUM(i.cout_gasoil) AS gasoil,SUM(i.recette - i.cout_gasoil) AS benefice,t.recette_minimum FROM affectations a JOIN tracteurs t ON a.tracteur_id = t.id JOIN chauffeurs c ON a.chauffeur_id = c.id JOIN interventions i ON i.affectation_id = a.id WHERE a.jour = ? GROUP BY a.id";
 
         $req = $this->db->prepare($sql);
         $req->execute([$jour]);
@@ -120,9 +105,7 @@ class CooperativeModel {
             throw new \Exception("Pourcentages invalides");
         }
 
-        $sql = "INSERT INTO parametres_salaire
-                (date_effet, taux_bas, taux_haut)
-                VALUES (?, ?, ?)";
+        $sql = "INSERT INTO parametres_salaire (date_effet, taux_bas, taux_haut) VALUES (?, ?, ?)";
 
         $req = $this->db->prepare($sql);
         $req->execute([
@@ -135,8 +118,7 @@ class CooperativeModel {
     // Récupérer les paramètres de salaire
     public function getParametres() {
 
-        $sql = "SELECT * FROM parametres_salaire
-                ORDER BY date_effet DESC";
+        $sql = "SELECT * FROM parametres_salaire ORDER BY date_effet DESC";
 
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -160,10 +142,7 @@ class CooperativeModel {
             if (!$salaire) {
 
                 // Chercher le pourcentage applicable à cette date
-                $sql = "SELECT * FROM parametres_salaire
-                        WHERE date_effet <= ?
-                        ORDER BY date_effet DESC, id DESC
-                        LIMIT 1";
+                $sql = "SELECT * FROM parametres_salaire WHERE date_effet <= ? ORDER BY date_effet DESC, id DESC LIMIT 1";
 
                 $req = $this->db->prepare($sql);
                 $req->execute([$jour]);
@@ -185,10 +164,7 @@ class CooperativeModel {
                 $montant = $activite['recette'] * $taux / 100;
 
                 // Enregistrer le salaire et le taux appliqué
-                $sql = "INSERT INTO salaires
-                        (affectation_id, parametre_id, recette_journaliere,
-                         recette_minimum, taux_applique, montant_salaire)
-                        VALUES (?, ?, ?, ?, ?, ?)";
+                $sql = "INSERT INTO salaires (affectation_id, parametre_id, recette_journaliere,  recette_minimum, taux_applique, montant_salaire) VALUES (?, ?, ?, ?, ?, ?)";
 
                 $req = $this->db->prepare($sql);
                 $req->execute([
@@ -219,68 +195,30 @@ class CooperativeModel {
     // Trouver les interventions les plus rentables d'une journée
     public function getInterventionsRentables($jour) {
 
-        $sql = "SELECT
-                    i.*,
-                    t.immatriculation,
-                    (i.recette - i.cout_gasoil) AS benefice
-                FROM interventions i
-                JOIN affectations a ON i.affectation_id = a.id
-                JOIN tracteurs t ON a.tracteur_id = t.id
-                WHERE a.jour = ?
-                AND (i.recette - i.cout_gasoil) = (
-                    SELECT MAX(i2.recette - i2.cout_gasoil)
-                    FROM interventions i2
-                    JOIN affectations a2 ON i2.affectation_id = a2.id
-                    WHERE a2.jour = a.jour
-                )
-                ORDER BY benefice DESC";
+        $sql = "SELECT i.*, t.immatriculation, (i.recette - i.cout_gasoil) AS benefice FROM interventions i JOIN affectations a ON i.affectation_id = a.id  JOIN tracteurs t ON a.tracteur_id = t.id  WHERE a.jour = ? AND (i.recette - i.cout_gasoil) = ( SELECT MAX(i2.recette - i2.cout_gasoil)  FROM interventions i2  JOIN affectations a2 ON i2.affectation_id = a2.id  WHERE a2.jour = a.jour) ORDER BY benefice DESC";
     }
 
     // Bilan mensuel
     public function getBilanMensuel($mois) {
-
-        $sql = "SELECT
-                    COUNT(DISTINCT a.jour) AS jours_travailles,
-                    SUM(i.recette) AS recette_totale,
-                    SUM(i.cout_gasoil) AS gasoil_total,
-                    SUM(i.recette - i.cout_gasoil) AS benefice_total
-                FROM affectations a
-                JOIN interventions i ON i.affectation_id = a.id
-                WHERE strftime('%Y-%m', a.jour) = ?";
+        $sql = "SELECT COUNT(DISTINCT a.jour) AS jours_travailles,SUM(i.recette) AS recette_totale,SUM(i.cout_gasoil) AS gasoil_total,SUM(i.recette - i.cout_gasoil) AS benefice_total FROM affectations a  JOIN interventions i ON i.affectation_id = a.id WHERE strftime('%Y-%m', a.jour) = ?";
 
         $req = $this->db->prepare($sql);
         $req->execute([$mois]);
 
         $bilan = $req->fetch(PDO::FETCH_ASSOC);
 
-        $bilan['taux_activite'] =
-            ($bilan['jours_travailles'] / 22) * 100;
+        $bilan['taux_activite'] = ($bilan['jours_travailles'] / 22) * 100;
 
         return $bilan;
     }
 
     // Récupérer toutes les interventions enregistrées
     public function getListeInterventions() {
-        $sql = "SELECT
-                    i.id,
-                    a.jour,
-                    t.immatriculation,
-                    c.nom || ' ' || c.prenom AS chauffeur,
-                    i.date_debut,
-                    i.date_fin,
-                    i.surface_hectares,
-                    i.recette,
-                    i.cout_gasoil,
-                    (i.recette - i.cout_gasoil) AS benefice
-                FROM interventions i
-                JOIN affectations a ON i.affectation_id = a.id
-                JOIN tracteurs t ON a.tracteur_id = t.id
-                JOIN chauffeurs c ON a.chauffeur_id = c.id
-                ORDER BY a.jour DESC, i.date_debut DESC";
-    
+        $sql = "SELECT i.id,a.jour,t.immatriculation,c.nom || ' ' || c.prenom AS chauffeur,i.date_debut,i.date_fin,i.surface_hectares,i.recette,i.cout_gasoil,(i.recette - i.cout_gasoil) AS benefice FROM interventions i JOIN affectations a ON i.affectation_id = a.id JOIN tracteurs t ON a.tracteur_id = t.id JOIN chauffeurs c ON a.chauffeur_id = c.id ORDER BY a.jour DESC, i.date_debut DESC";
+
         $req = $this->db->prepare($sql);
         $req->execute();
-    
+
         return $req->fetchAll(PDO::FETCH_ASSOC);
     }
 }

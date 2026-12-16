@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,7 +7,6 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-
 <header class="topbar">
     <div class="container">
         <h1>COOPERATIVE TRACTEUR</h1>
@@ -23,7 +21,6 @@
         </nav>
     </div>
 </header>
-
 <main class="container page-content">
 
     <div class="page-heading">
@@ -92,8 +89,6 @@
         </div>
 
     </section>
-
 </main>
-
 </body>
 </html>

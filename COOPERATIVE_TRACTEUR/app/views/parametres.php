@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Paramètres des salaires</title>
-
     <link rel="stylesheet" href="/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/styles.css">
 </head>
@@ -23,7 +21,6 @@
         </div>
     </div>
 </nav>
-
 <div class="container py-5">
 
     <div class="row justify-content-center">
@@ -70,7 +67,6 @@
                         <button type="submit" class="btn btn-primary w-100">
                             Enregistrer les paramètres
                         </button>
-
                     </form>
 
                 </div>

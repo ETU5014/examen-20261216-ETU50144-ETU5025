@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -14,7 +13,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
         <a class="navbar-brand fw-bold" href="/interventions">Coopérative Tracteurs</a>
-
         <div class="navbar-nav ms-auto">
             <a class="nav-link" href="/interventions">Interventions</a>
             <a class="nav-link" href="/journalier">Activités</a>
@@ -23,16 +21,13 @@
         </div>
     </div>
 </nav>
-
 <div class="container py-5">
 
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-primary text-white">
             <h4 class="mb-0">Consulter les salaires journaliers</h4>
         </div>
-
         <div class="card-body">
-
             <form method="GET" action="/salaires">
                 <div class="row align-items-end">
 
@@ -53,7 +48,6 @@
 
         </div>
     </div>
-
     <?php if (!empty($salaires)) { ?>
 
         <h4 class="mb-3">
@@ -91,16 +85,11 @@
 
             </table>
         </div>
-
     <?php } elseif (($jour ?? '') != '') { ?>
-
         <div class="alert alert-warning">
             Aucun salaire trouvé pour cette date.
         </div>
-
     <?php } ?>
-
 </div>
-
 </body>
 </html>

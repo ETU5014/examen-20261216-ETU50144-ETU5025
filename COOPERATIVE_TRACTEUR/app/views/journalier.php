@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -119,7 +118,6 @@
         <div class="alert alert-warning">
             Aucune activité trouvée pour cette date.
         </div>
-
     <?php } ?>
 
 </div>
