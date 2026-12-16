@@ -412,11 +412,11 @@ Test réalisé (avant et après modification) :
 
 | Élément | Fichier ou dossier |
 |---|---|
-| Fichier de routes | |
-| Contrôleurs | |
-| Modèles ou accès base de données | |
-| Vues | |
-| Configuration de la base | |
+| Fichier de routes | app/config/routes.php|
+| Contrôleurs | app/controllers/CooperativeController.php|
+| Modèles ou accès base de données | app/models/CooperativeModel.php|
+| Vues | app/views/cooperative.php|
+| Configuration de la base | app/config/config.php et app/config/services.php|
 
 ### 7.2 Pages réalisées
 

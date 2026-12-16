@@ -3,33 +3,43 @@
 namespace app\controllers;
 
 use flight\Engine;
-
 use app\models\CooperativeModel;
-
 
 class CooperativeController {
 
     private $app;
+    private $model;
 
     public function __construct(Engine $app) {
         $this->app = $app;
+        $this->model = new CooperativeModel($app->db());
     }
 
-    public function afficherDonnees() {
+    // Afficher le formulaire
+    public function afficherInterventions() {
 
-        // Get database connection
-        $db = $this->app->db();
+        $tracteurs = $this->model->getTracteurs();
+        $chauffeurs = $this->model->getChauffeurs();
 
-        // Create model
-        $model = new CooperativeModel($db);
+        $this->app->render('interventions', [
+            'tracteurs' => $tracteurs,
+            'chauffeurs' => $chauffeurs
+        ]);
+    }
 
-        // Retrieve data from each table
-        $depots = $model->getDepots();
-        $motos = $model->getMotos();
-        $livreurs = $model->getLivreurs();
-        $zones = $model->getZones();
+    // Enregistrer une intervention
+    public function enregistrerIntervention() {
 
-        // Send data to the view
-        $this->app->render('cooperative', ['depots' => $depots,'motos' => $motos,'livreurs' => $livreurs,'zones' => $zones]);
+        $donnees = $this->app->request()->data->getData();
+
+        try {
+            $this->model->ajouterIntervention($donnees);
+
+            $this->app->redirect('/interventions?success=1');
+
+        } catch (\Exception $e) {
+
+            $this->app->redirect('/interventions?error=1');
+        }
     }
 }
