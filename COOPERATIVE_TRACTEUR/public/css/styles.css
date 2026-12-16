@@ -1,162 +1,292 @@
 
-body {
-    background-color: #f4f6f9;
-    color: #333;
-    font-family: Arial, sans-serif;
+/* ==============================
+   STYLE GENERAL
+============================== */
+
+* {
+    box-sizing: border-box;
 }
 
-.navbar-brand {
-    letter-spacing: 0.3px;
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
+
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.navbar,
+.topbar {
+    background: #123b2a;
+    color: white;
+    padding: 16px 0;
+}
+
+.navbar .container,
+.topbar .container {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.navbar-brand,
+.topbar a:first-child {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar-nav,
+.topbar nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbar-nav .nav-link,
+.topbar nav a {
+    color: #e2e8f0;
+    padding: 9px 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.navbar-nav .nav-link:hover,
+.topbar nav a:hover {
+    color: white;
+    background: #24543f;
+}
+
+/* Lien de navigation actif */
+.navbar-nav .nav-link.active,
+.topbar nav a.active {
+    color: white;
+    background: #2f7652;
+}
+
+/* ==============================
+   TITRES ET TEXTES
+============================== */
+
+h1, h2, h3, h4 {
+    color: #173d2d;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.page-description {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   CARTES
+============================== */
 
 .card {
+    background: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    margin-bottom: 25px;
 }
 
 .card-header {
-    padding: 18px 20px;
-    border-radius: 10px 10px 0 0 !important;
+    background: #e8f2ec;
+    color: #173d2d;
+    padding: 18px 24px;
+    border-bottom: 1px solid #dbe7df;
+}
+
+.card-header h4,
+.card-header h5 {
+    margin: 0;
+    font-weight: bold;
 }
 
 .card-body {
-    background-color: #fff;
+    background: white;
+    padding: 28px;
 }
+
+/* ==============================
+   FORMULAIRES
+============================== */
 
 .form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
     font-weight: 600;
 }
 
-.form-control {
-    padding: 10px;
-    border-radius: 6px;
+.form-control,
+.form-select,
+select,
+input,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    color: #1e293b;
+    font-size: 15px;
 }
 
-.form-control:focus {
-    border-color: #86b7fe;
-    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+.form-control:focus,
+.form-select:focus,
+select:focus,
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #39845e;
+    box-shadow: 0 0 0 3px rgba(57, 132, 94, 0.13);
 }
+
+.mb-3 {
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   BOUTONS
+============================== */
 
 .btn {
-    padding: 10px 16px;
-    border-radius: 6px;
+    display: inline-block;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
     font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: #246b45;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #174d31;
+    color: white;
+}
+
+.btn-success {
+    background: #198754;
+    color: white;
+}
+
+.btn-secondary {
+    background: #64748b;
+    color: white;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+/* ==============================
+   TABLEAUX
+============================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
 }
 
 .table {
-    background-color: white;
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-bottom: 0;
+}
+
+.table th {
+    background: #e8f2ec;
+    color: #173d2d;
+    font-weight: 700;
+    text-align: left;
 }
 
 .table th,
 .table td {
-    padding: 12px;
+    padding: 13px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
 }
+
+.table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ==============================
+   MESSAGES
+============================== */
 
 .alert {
-    border-radius: 7px;
+    padding: 13px 17px;
+    margin-bottom: 20px;
+    border-radius: 8px;
 }
 
-
-/* General page */
-body {
-    background-color: #f1f5f9;
-    font-family: Arial, sans-serif;
-    color: #334155;
-    margin: 0;
+.alert-success {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
 }
 
-/* Navigation */
-.navbar {
-    padding: 18px 0;
+.alert-danger {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
 }
 
-.navbar-brand {
-    font-size: 21px;
-    font-weight: bold;
-}
+/* ==============================
+   PETITS ECRANS
+============================== */
 
-.navbar-nav {
-    gap: 15px;
-}
-
-/* Main container */
-.container {
-    max-width: 1100px;
-}
-
-/* Form card */
-.card {
-    border: none;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.card-header {
-    padding: 22px 28px;
-}
-
-.card-header h4 {
-    font-size: 22px;
-    font-weight: 600;
-}
-
-.card-body {
-    padding: 35px !important;
-}
-
-/* Form fields */
-.mb-3 {
-    margin-bottom: 24px !important;
-}
-
-.mb-4 {
-    margin-bottom: 30px !important;
-}
-
-.form-label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 9px;
-    font-size: 15px;
-}
-
-.form-control {
-    display: block;
-    width: 100%;
-    min-height: 46px;
-    padding: 11px 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
-    box-sizing: border-box;
-}
-
-.form-control:focus {
-    border-color: #0d6efd;
-    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
-    outline: none;
-}
-
-/* Submit button */
-.btn {
-    min-height: 48px;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 7px;
-    transition: 0.2s;
-}
-
-.btn-primary:hover {
-    background-color: #084298;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-    .card-body {
-        padding: 22px !important;
+    .container {
+        width: 94%;
+        margin: 20px auto;
     }
 
-    .navbar-nav {
-        gap: 4px;
+    .card-body {
+        padding: 18px;
+    }
+
+    .navbar-nav,
+    .topbar nav {
+        gap: 5px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .btn {
+        margin-bottom: 5px;
     }
 }

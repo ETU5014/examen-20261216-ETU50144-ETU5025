@@ -40,6 +40,7 @@ class CooperativeController {
     
         try {
             $this->model->ajouterIntervention($donnees);
+    
             $this->app->redirect('/liste-interventions?success=1');
         } catch (\Exception $e) {
             $this->app->redirect('/interventions?error=1');
