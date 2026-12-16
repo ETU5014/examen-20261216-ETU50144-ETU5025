@@ -43,7 +43,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
-| | | | |
+| 11:11| ETU5014| Conception et base de données| Partie Requette|
 | | | | |
 | | | | |
 
