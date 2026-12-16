@@ -1,129 +1,162 @@
 
 body {
-    background-color: #fbfaf4;
+    background-color: #f4f6f9;
+    color: #333;
     font-family: Arial, sans-serif;
-    color: #27364b;
 }
-/* NAVIGATION */
+
+.navbar-brand {
+    letter-spacing: 0.3px;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    padding: 18px 20px;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.card-body {
+    background-color: #fff;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.table {
+    background-color: white;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+}
+
+.alert {
+    border-radius: 7px;
+}
+
+
+/* General page */
+body {
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #334155;
+    margin: 0;
+}
+
+/* Navigation */
 .navbar {
-    background: #172b4d;
-    padding: 16px 0;
+    padding: 18px 0;
 }
 
 .navbar-brand {
     font-size: 21px;
     font-weight: bold;
-    color: white !important;
 }
 
-/* WELCOME SECTION */
-.hero {
-    background: linear-gradient(120deg, #172b4d, #28558a);
-    color: white;
-    padding: 35px;
-    border-radius: 14px;
-    margin-top: 30px;
-    margin-bottom: 30px;
-}
-.hero h1 {
-    font-weight: bold;
+.navbar-nav {
+    gap: 15px;
 }
 
-.hero-icon {
-    font-size: 75px;
-    opacity: 0.8;
+/* Main container */
+.container {
+    max-width: 1100px;
 }
 
-/* STATISTICS CARDS */
-.stat-card {
+/* Form card */
+.card {
     border: none;
     border-radius: 12px;
-    transition: 0.25s;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-}
-
-.stat-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
-}
-
-.stat-icon {
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    font-size: 24px;
-}
-
-/* TABLE SECTIONS */
-.section-card {
-    background: white;
-    border: none;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    margin-bottom: 25px;
     overflow: hidden;
 }
 
-.section-header {
-    padding: 20px 22px;
-    border-bottom: 1px solid #edf0f5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.card-header {
+    padding: 22px 28px;
 }
 
-.section-header h5 {
-    margin: 0;
-    font-weight: bold;
+.card-header h4 {
+    font-size: 22px;
+    font-weight: 600;
 }
 
-/* TABLES */
-.table {
-    margin-bottom: 0;
+.card-body {
+    padding: 35px !important;
 }
 
-.table thead th {
-    background: #f1f5fa;
-    color: #53657e;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 15px;
-    white-space: nowrap;
+/* Form fields */
+.mb-3 {
+    margin-bottom: 24px !important;
 }
 
-.table tbody td {
-    padding: 14px 15px;
-    vertical-align: middle;
+.mb-4 {
+    margin-bottom: 30px !important;
 }
 
-.table-hover tbody tr:hover {
-    background-color: #f5f9ff;
+.form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 9px;
+    font-size: 15px;
 }
 
-/* BADGES */
-.id-badge {
-    background: #e8f0ff;
-    color: #28558a;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-weight: bold;
+.form-control {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    box-sizing: border-box;
 }
 
-/* EMPTY TABLE MESSAGE */
-.empty-message {
-    text-align: center;
-    padding: 25px;
-    color: #8492a6;
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+    outline: none;
 }
 
-/* FOOTER */
-footer {
-    color: #8492a6;
-    text-align: center;
-    padding: 25px;
-    font-size: 13px;
+/* Submit button */
+.btn {
+    min-height: 48px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #084298;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 22px !important;
+    }
+
+    .navbar-nav {
+        gap: 4px;
+    }
 }
