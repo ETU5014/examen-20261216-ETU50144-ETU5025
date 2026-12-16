@@ -45,12 +45,21 @@
 
                         <div class="mb-3">
                             <label class="form-label">ID du tracteur :</label>
-                            <input type="number" name="tracteur_id" class="form-control" required>
+                            <select name="tracteur_id" class="form-select" required><option value="">Choisir un tracteur</option><?php foreach ($tracteurs as $tracteur): ?><option value="<?= $tracteur['id'] ?>"><?= htmlspecialchars($tracteur['immatriculation']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">ID du chauffeur :</label>
-                            <input type="number" name="chauffeur_id" class="form-control" required>
+                            <select name="chauffeur_id" class="form-select" required>
+    <option value="">Choisir un chauffeur</option>
+    <?php foreach ($chauffeurs as $chauffeur): ?>
+        <option value="<?= $chauffeur['id'] ?>">
+            <?= htmlspecialchars($chauffeur['nom'] . ' ' . $chauffeur['prenom']) ?>
+        </option>
+    <?php endforeach; ?>
+</select>
                         </div>
 
                         <div class="mb-3">

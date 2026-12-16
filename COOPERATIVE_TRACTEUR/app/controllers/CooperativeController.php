@@ -16,7 +16,13 @@ class CooperativeController {
 
     // Page des interventions
     public function afficherInterventions() {
-        $this->app->render('interventions');
+        $tracteurs = $this->model->getTracteurs();
+        $chauffeurs = $this->model->getChauffeurs();
+    
+        $this->app->render('interventions', [
+            'tracteurs' => $tracteurs,
+            'chauffeurs' => $chauffeurs
+        ]);
     }
 
     // Enregistrer une intervention
