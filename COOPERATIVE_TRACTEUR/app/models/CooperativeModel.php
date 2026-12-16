@@ -181,8 +181,8 @@ class CooperativeModel {
                     $taux = $parametre['taux_bas'];
                 }
 
-                // Calculer le salaire sur le bénéfice
-                $montant = max(0, $activite['benefice']) * $taux / 100;
+                // Calculer le salaire sur la recette journalière
+                $montant = $activite['recette'] * $taux / 100;
 
                 // Enregistrer le salaire et le taux appliqué
                 $sql = "INSERT INTO salaires
@@ -227,12 +227,13 @@ class CooperativeModel {
                 JOIN affectations a ON i.affectation_id = a.id
                 JOIN tracteurs t ON a.tracteur_id = t.id
                 WHERE a.jour = ?
+                AND (i.recette - i.cout_gasoil) = (
+                    SELECT MAX(i2.recette - i2.cout_gasoil)
+                    FROM interventions i2
+                    JOIN affectations a2 ON i2.affectation_id = a2.id
+                    WHERE a2.jour = a.jour
+                )
                 ORDER BY benefice DESC";
-
-        $req = $this->db->prepare($sql);
-        $req->execute([$jour]);
-
-        return $req->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // Bilan mensuel
