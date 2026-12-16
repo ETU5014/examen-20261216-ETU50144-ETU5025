@@ -44,7 +44,7 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | Heure | Auteur | Message du commit | Étape concernée |
 |---|---|---|---|
 | 11:11| ETU5014| Conception et base de données| Partie Requette|
-| | | | |
+| 12:07| ETU5014| Application web (PHP Flight MVC)| Partie code|
 | | | | |
 
 ---
@@ -415,16 +415,16 @@ Test réalisé (avant et après modification) :
 | Fichier de routes | app/config/routes.php|
 | Contrôleurs | app/controllers/CooperativeController.php|
 | Modèles ou accès base de données | app/models/CooperativeModel.php|
-| Vues | app/views/cooperative.php|
+| Vues | app/views/interventions.php|journalier.php|parametres.php|salaires.php|
 | Configuration de la base | app/config/config.php et app/config/services.php|
 
 ### 7.2 Pages réalisées
 
 | Page | Route | Contrôleur et méthode | Réalisée (oui, non, partielle) | Responsable |
 |---|---|---|---|---|
-| Saisie d'une intervention | | | | |
-| Liste par jour avec filtre sur la date | | | | |
-| Salaire journalier et modification des pourcentages | | | | |
+| Saisie d'une intervention | `/interventions` | `CooperativeController::afficherInterventions()` et `enregistrerIntervention()` | Oui | les deux |
+| Liste par jour avec filtre sur la date | `/journalier` | `CooperativeController::afficherJournalier()` | Oui | les deux|
+| Salaire journalier et modification des pourcentages | `/salaires` et `/parametres` | `CooperativeController::afficherSalaires()` et `enregistrerParametres()` | Oui | les deux |
 
 ### 7.3 Captures d'écran
 

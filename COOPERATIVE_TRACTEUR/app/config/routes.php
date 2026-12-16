@@ -4,23 +4,42 @@ use app\controllers\CooperativeController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
-use app\controllers\ProduitController;
 
-/** 
- * @var Router $router 
- * @var Engine $app
- */
+/** @var Router $router */
+/** @var Engine $app */
 
-// This wraps all routes in the group with the SecurityHeadersMiddleware
-$router->group('', function(Router $router) use ($app) {
+$router->group('', function (Router $router) use ($app) {
 
-	$router->get('/', function() use ($app) {
-    $controller = new CooperativeController($app);
-    $controller->afficherDonnees();
-	});
-	
-	$router->get('/cooperative', function() use ($app) {
-	    $controller = new CooperativeController($app);
-	    $controller->afficherDonnees();
-	});
-}, [ SecurityHeadersMiddleware::class ]);
+    // Interventions
+    $router->get('/', function () use ($app) {
+        (new CooperativeController($app))->afficherInterventions();
+    });
+
+    $router->get('/interventions', function () use ($app) {
+        (new CooperativeController($app))->afficherInterventions();
+    });
+
+    $router->post('/enregistrer-intervention', function () use ($app) {
+        (new CooperativeController($app))->enregistrerIntervention();
+    });
+
+    // Activités journalières
+    $router->get('/journalier', function () use ($app) {
+        (new CooperativeController($app))->afficherJournalier();
+    });
+
+    // Salaires
+    $router->get('/salaires', function () use ($app) {
+        (new CooperativeController($app))->afficherSalaires();
+    });
+
+    // Paramètres de salaire
+    $router->get('/parametres', function () use ($app) {
+        (new CooperativeController($app))->afficherParametres();
+    });
+
+    $router->post('/parametres', function () use ($app) {
+        (new CooperativeController($app))->enregistrerParametres();
+    });
+
+}, [SecurityHeadersMiddleware::class]);

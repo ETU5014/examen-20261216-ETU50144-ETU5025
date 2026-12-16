@@ -1,5 +1,4 @@
 <?php
-
 namespace app\controllers;
 
 use flight\Engine;
@@ -15,31 +14,76 @@ class CooperativeController {
         $this->model = new CooperativeModel($app->db());
     }
 
-    // Afficher le formulaire
+    // Page des interventions
     public function afficherInterventions() {
-
-        $tracteurs = $this->model->getTracteurs();
-        $chauffeurs = $this->model->getChauffeurs();
-
-        $this->app->render('interventions', [
-            'tracteurs' => $tracteurs,
-            'chauffeurs' => $chauffeurs
-        ]);
+        $this->app->render('interventions');
     }
 
     // Enregistrer une intervention
     public function enregistrerIntervention() {
-
         $donnees = $this->app->request()->data->getData();
 
         try {
             $this->model->ajouterIntervention($donnees);
-
             $this->app->redirect('/interventions?success=1');
-
         } catch (\Exception $e) {
-
             $this->app->redirect('/interventions?error=1');
+        }
+    }
+
+    // Consulter les activités d'une journée
+    public function afficherJournalier() {
+        $donnees = $this->app->request()->query->getData();
+
+        $activites = [];
+        $rentables = [];
+        $jour = '';
+
+        if (isset($donnees['jour']) && $donnees['jour'] != '') {
+            $jour = $donnees['jour'];
+            $activites = $this->model->getActivitesJour($jour);
+            $rentables = $this->model->getInterventionsRentables($jour);
+        }
+
+        $this->app->render('journalier', [
+            'jour' => $jour,
+            'activites' => $activites,
+            'rentables' => $rentables
+        ]);
+    }
+
+    // Consulter les salaires
+    public function afficherSalaires() {
+        $donnees = $this->app->request()->query->getData();
+
+        $salaires = [];
+        $jour = '';
+
+        if (isset($donnees['jour']) && $donnees['jour'] != '') {
+            $jour = $donnees['jour'];
+            $salaires = $this->model->getSalairesJour($jour);
+        }
+
+        $this->app->render('salaires', [
+            'jour' => $jour,
+            'salaires' => $salaires
+        ]);
+    }
+
+    // Afficher les paramètres
+    public function afficherParametres() {
+        $this->app->render('parametres');
+    }
+
+    // Enregistrer les nouveaux pourcentages
+    public function enregistrerParametres() {
+        $donnees = $this->app->request()->data->getData();
+
+        try {
+            $this->model->ajouterParametres($donnees);
+            $this->app->redirect('/parametres?success=1');
+        } catch (\Exception $e) {
+            $this->app->redirect('/parametres?error=1');
         }
     }
 }
