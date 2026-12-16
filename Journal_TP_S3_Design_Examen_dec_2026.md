@@ -11,7 +11,7 @@
 |---|---|
 | Promotion | DSP6 |
 | Groupe (numéro ou nom) |ETU5014-ETU5025 |
-| Lien du dépôt Git | https://github.com/ETU5014/examen-20261216|
+| Lien du dépôt Git | https://github.com/ETU5014/examen-20261216-ETU50144-ETU5025 |
 | SGBD choisi (MySQL ou PostgreSQL) | SQLITE|
 | Heure de début du TP | 09:00|
 | Heure de fin du TP | |
@@ -32,9 +32,9 @@ Indiquer pour chaque étape le responsable principal, l'heure de début et l'heu
 | Étape | Responsable (E1, E2 ou les deux) | Début | Fin | Terminée (oui, non, partielle) |
 |---|---|---|---|---|
 | 1. Conception et base de données | les deux| 09:00| 10:20| Oui|
-| 2. Requêtes SQL : activité et bénéfices | | | | |
-| 3. Pannes et disponibilité | | | | |
-| 4. Salaire et pourcentages modifiables | | | | |
+| 2. Requêtes SQL : activité et bénéfices | les deux| 11:00| 11:10| Oui|
+| 3. Pannes et disponibilité | les deux| 11:10| 11:20| Oui|
+| 4. Salaire et pourcentages modifiables | les deux| 11:20| 11:30| Oui|
 | 5. Application web (3 pages) | | | | |
 | Bonus : interventions les plus rentables | | | | |
 | Bonus : taux de pannes mensuel | | | | |
@@ -322,22 +322,78 @@ WHERE NOT EXISTS (
 Règle appliquée : 20 % si recette journalière ≥ recette minimum, 6 % sinon.
 
 ```sql
+SELECT
+    a.jour,
+    c.nom || ' ' || c.prenom AS chauffeur,
+    t.immatriculation,
+    SUM(i.recette) AS recette_journaliere,
+    t.recette_minimum,
+    CASE
+        WHEN SUM(i.recette) >= t.recette_minimum THEN 20
+        ELSE 6
+    END AS taux,
+    ROUND(
+        SUM(i.recette) *
+        CASE
+            WHEN SUM(i.recette) >= t.recette_minimum THEN 20
+            ELSE 6
+        END / 100.0,
+        2
+    ) AS salaire
+FROM interventions i
+JOIN affectations a ON i.affectation_id = a.id
+JOIN tracteurs t ON a.tracteur_id = t.id
+JOIN chauffeurs c ON a.chauffeur_id = c.id
+GROUP BY a.id, a.jour, c.id, t.id
+ORDER BY a.jour, chauffeur;
 
 ```
 
 Résultat obtenu :
 
 ```text
+2026-12-14|Andria Paul|3456 TAA|90000|110000|6|5400.0
+2026-12-14|Rabe Michel|2345 TAA|130000|120000|20|26000.0
+2026-12-14|Rakoto Jean|1234 TAA|230000|100000|20|46000.0
+2026-12-15|Andria Paul|2345 TAA|140000|120000|20|28000.0
+2026-12-15|Rabe Michel|1234 TAA|230000|100000|20|46000.0
+2026-12-15|Rakoto Jean|3456 TAA|95000|110000|6|5700.0
+2026-12-16|Andria Paul|1234 TAA|180000|100000|20|36000.0
+2026-12-16|Rakoto Jean|2345 TAA|125000|120000|20|25000.0
 
 ```
 
 ### Modification des pourcentages
 
-Méthode choisie pour conserver les anciens salaires corrects (historique, date d'effet, autre) :
+Méthode choisie pour conserver les anciens salaires corrects (historique, date d'effet, autre) : : Nous utilisons une date d'effet dans la table parametres_salaire. Chaque nouvelle modification des pourcentages est enregistrée avec sa date d'application.
 
 Schéma de la table des pourcentages :
 
 ```sql
+SELECT
+    a.jour,
+    c.nom || ' ' || c.prenom AS chauffeur,
+    t.immatriculation,
+    SUM(i.recette) AS recette_journaliere,
+    t.recette_minimum,
+    CASE
+        WHEN SUM(i.recette) >= t.recette_minimum THEN 20
+        ELSE 6
+    END AS taux,
+    ROUND(
+        SUM(i.recette) *
+        CASE
+            WHEN SUM(i.recette) >= t.recette_minimum THEN 20
+            ELSE 6
+        END / 100.0,
+        2
+    ) AS salaire
+FROM interventions i
+JOIN affectations a ON i.affectation_id = a.id
+JOIN tracteurs t ON a.tracteur_id = t.id
+JOIN chauffeurs c ON a.chauffeur_id = c.id
+GROUP BY a.id, a.jour, c.id, t.id
+ORDER BY a.jour, chauffeur;
 
 ```
 
@@ -345,8 +401,8 @@ Test réalisé (avant et après modification) :
 
 | Chauffeur | Jour | Salaire avant modification | Salaire après modification | Identique pour les anciens jours |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| Rakoto Jean| 2026-12-14| A vérifier| A vérifier| A vérifier|
+| Rabe Michel| 2026-12-14| A vérifier| A vérifier| A vérifier|
 
 ---
 
