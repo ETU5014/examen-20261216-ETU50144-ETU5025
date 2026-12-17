@@ -9,24 +9,11 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/interventions">Coopérative Tracteurs</a>
-        <div class="navbar-nav ms-auto">
-            <a class="nav-link" href="/interventions">Interventions</a>
-            <a class="nav-link" href="/journalier">Activités</a>
-            <a class="nav-link active" href="/salaires">Salaires</a>
-            <a class="nav-link" href="/parametres">Paramètres</a>
-            <a href="/disponibilite">Disponibilité</a>
-<a href="/benefices">Bénéfices</a>
-<a href="/bilan-mensuel">Bilan mensuel</a>
-        </div>
-    </div>
-</nav>
+<?php include __DIR__ . '/partials/navigation.php'; ?>
 <div class="container py-5">
 
     <div class="card shadow-sm mb-4">
-        <div class="card-header bg-primary text-white">
+        <div class="card-header">
             <h4 class="mb-0">Consulter les salaires journaliers</h4>
         </div>
         <div class="card-body">
@@ -59,7 +46,7 @@
         <div class="table-responsive">
             <table class="table table-bordered table-striped table-hover align-middle">
 
-                <thead class="table-dark">
+                <thead>
                     <tr>
                         <th>Tracteur</th>
                         <th>Chauffeur</th>

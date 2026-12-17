@@ -8,16 +8,11 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+<body>
+<?php include __DIR__ . '/partials/navigation.php'; ?>
 <div class="container py-4">
     <h2>Rapport des bénéfices</h2>
 
-    <nav class="mb-4">
-        <a href="/interventions">Interventions</a> |
-        <a href="/journalier">Activités</a> |
-        <a href="/salaires">Salaires</a> |
-        <a href="/disponibilite">Disponibilité</a> |
-        <a href="/bilan-mensuel">Bilan mensuel</a>
-    </nav>
 
     <h4>Bénéfice par tracteur</h4>
 

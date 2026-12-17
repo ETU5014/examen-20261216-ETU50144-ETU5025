@@ -8,15 +8,10 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+<?php include __DIR__ . '/partials/navigation.php'; ?>
 <div class="container py-4">
     <h2>Taux de panne mensuel par tracteur</h2>
-    <nav class="mb-4">
-        <a href="/interventions">Interventions</a> |
-        <a href="/journalier">Activités</a> |
-        <a href="/benefices">Bénéfices</a> |
-        <a href="/disponibilite">Disponibilité</a>
-        
-    </nav>
+
     <form method="GET" action="/bilan-mensuel" class="card card-body mb-4">
         <label class="form-label">Mois</label>
         <input type="month" name="mois" class="form-control mb-3"

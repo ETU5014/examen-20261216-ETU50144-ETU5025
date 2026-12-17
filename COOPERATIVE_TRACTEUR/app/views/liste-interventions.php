@@ -7,23 +7,8 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-<header class="topbar">
-    <div class="container">
-    <nav class="navbar">
-        <div class="container">
-            <h1>COOPERATIVE TRACTEUR</h1>
-            <a href="/interventions" class="navbar-brand">Gestion de location de tracteurs agricoles</a>
-
-            <div class="navbar-nav">
-                <a href="/interventions" class="nav-link">Interventions</a>
-                <a href="/liste-interventions" class="nav-link">Historique</a>
-                <a href="/journalier" class="nav-link">Activités</a>
-                <a href="/salaires" class="nav-link">Salaires</a>
-                <a href="/benefices" class="nav-link">Bénéfices</a>
-                <a href="/bilan-mensuel" class="nav-link">Bilan mensuel</a>
-            </div>
-        </div>
-    </nav>
+<?php include __DIR__ . '/partials/navigation.php'; ?>
+<div class="container">
 </header>
 <main class="container page-content">
     <div class="page-heading">

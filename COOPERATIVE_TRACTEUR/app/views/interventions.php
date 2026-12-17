@@ -9,23 +9,8 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-<nav class="navbar">
-    <div class="container">
-        <a href="/interventions" class="navbar-brand">Coopérative Agricole</a>
-        
-        <div class="navbar-nav">
-            <a href="/interventions" class="nav-link">Interventions</a>
-            <a href="/liste-interventions" class="nav-link">Historique</a>
-            <a href="/journalier" class="nav-link">Activités</a>
-            <a href="/salaires" class="nav-link">Salaires</a>
-            <a href="/benefices" class="nav-link">Bénéfices</a>
-            <a href="/bilan-mensuel" class="nav-link">Bilan mensuel</a>
-        </div>
-    </div>
-</nav>
-
-<div class="container py-5">
-
+<?php include __DIR__ . '/partials/navigation.php'; ?>
+<div class="container">
     <div class="row justify-content-center">
         <div class="col-lg-8">
 

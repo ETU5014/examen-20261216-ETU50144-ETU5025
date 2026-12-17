@@ -8,16 +8,10 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+<?php include __DIR__ . '/partials/navigation.php'; ?>
+
 <div class="container py-4">
     <h2>Disponibilité des tracteurs</h2>
-    <nav class="mb-4">
-        <a href="/interventions">Interventions</a> |
-        <a href="/liste-interventions">Historique</a> |
-        <a href="/journalier">Activités</a> |
-        <a href="/salaires">Salaires</a> |
-        <a href="/benefices">Bénéfices</a> |
-        <a href="/bilan-mensuel">Bilan mensuel</a>
-    </nav>
 
     <form method="GET" action="/disponibilite" class="card card-body mb-4">
         <label class="form-label">Date à vérifier</label>
