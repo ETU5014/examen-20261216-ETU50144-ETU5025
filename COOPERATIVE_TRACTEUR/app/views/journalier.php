@@ -9,22 +9,25 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<nav class="navbar">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="/interventions">Coopérative Tracteurs</a>
+        <a href="/interventions" class="navbar-brand">
+            Coopérative Agricole
+        </a>
 
-        <div class="navbar-nav ms-auto">
-            <a class="nav-link" href="/interventions">Interventions</a>
-            <a class="nav-link active" href="/journalier">Activités</a>
-            <a class="nav-link" href="/salaires">Salaires</a>
-            <a class="nav-link" href="/parametres">Paramètres</a>
+        <div class="navbar-nav">
+            <a href="/interventions" class="nav-link">Interventions</a>
+            <a href="/liste-interventions" class="nav-link">Historique</a>
+            <a href="/journalier" class="nav-link">Activités</a>
+            <a href="/salaires" class="nav-link">Salaires</a>
+            <a href="/benefices" class="nav-link">Bénéfices</a>
+            <a href="/bilan-mensuel" class="nav-link">Bilan mensuel</a>
         </div>
     </div>
 </nav>
 
-<div class="container py-5">
 
+<div class="container py-5">
     <div class="card shadow-sm mb-4">
         <div class="card-header bg-primary text-white">
             <h4 class="mb-0">Consulter les activités journalières</h4>
@@ -52,13 +55,10 @@
 
         </div>
     </div>
-
     <?php if (!empty($activites)) { ?>
-
         <h4 class="mb-3">
             Résultats du <?= htmlspecialchars($jour ?? '') ?>
         </h4>
-
         <div class="table-responsive mb-5">
             <table class="table table-bordered table-striped table-hover align-middle">
                 <thead class="table-dark">
@@ -86,7 +86,6 @@
                 </tbody>
             </table>
         </div>
-
         <h4 class="mb-3">Interventions les plus rentables</h4>
 
         <div class="table-responsive">
@@ -112,15 +111,11 @@
                 </tbody>
             </table>
         </div>
-
     <?php } elseif (($jour ?? '') != '') { ?>
-
         <div class="alert alert-warning">
             Aucune activité trouvée pour cette date.
         </div>
     <?php } ?>
-
 </div>
-
 </body>
 </html>

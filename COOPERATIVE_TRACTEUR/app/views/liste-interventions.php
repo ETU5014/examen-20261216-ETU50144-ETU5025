@@ -9,29 +9,29 @@
 <body>
 <header class="topbar">
     <div class="container">
-        <h1>COOPERATIVE TRACTEUR</h1>
-        <p>Gestion de location de tracteurs agricoles</p>
+    <nav class="navbar">
+        <div class="container">
+            <h1>COOPERATIVE TRACTEUR</h1>
+            <a href="/interventions" class="navbar-brand">Gestion de location de tracteurs agricoles</a>
 
-        <nav>
-            <a href="/interventions">Interventions</a>
-            <a href="/journalier">Activités</a>
-            <a href="/salaires">Salaires</a>
-            <a href="/parametres">Paramètres</a>
-            <a href="/liste-interventions" class="active">Historique</a>
-        </nav>
-    </div>
+            <div class="navbar-nav">
+                <a href="/interventions" class="nav-link">Interventions</a>
+                <a href="/liste-interventions" class="nav-link">Historique</a>
+                <a href="/journalier" class="nav-link">Activités</a>
+                <a href="/salaires" class="nav-link">Salaires</a>
+                <a href="/benefices" class="nav-link">Bénéfices</a>
+                <a href="/bilan-mensuel" class="nav-link">Bilan mensuel</a>
+            </div>
+        </div>
+    </nav>
 </header>
 <main class="container page-content">
-
     <div class="page-heading">
         <div>
             <h2>Historique des interventions</h2>
             <p>Consultez toutes les interventions enregistrées.</p>
         </div>
-
-        <a href="/interventions" class="btn btn-primary">
-            + Nouvelle intervention
-        </a>
+        <a href="/interventions" class="btn btn-primary">+ Nouvelle intervention</a>
     </div>
 
     <?php if (isset($_GET['success'])): ?>
@@ -41,7 +41,6 @@
     <?php endif; ?>
 
     <section class="panel">
-
         <div class="table-responsive">
             <table>
                 <thead>
@@ -57,7 +56,6 @@
                         <th>Bénéfice</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     <?php if (!empty($interventions)): ?>
 
@@ -76,13 +74,11 @@
                         <?php endforeach; ?>
 
                     <?php else: ?>
-
                         <tr>
                             <td colspan="9" class="empty-message">
                                 Aucune intervention enregistrée.
                             </td>
                         </tr>
-
                     <?php endif; ?>
                 </tbody>
             </table>

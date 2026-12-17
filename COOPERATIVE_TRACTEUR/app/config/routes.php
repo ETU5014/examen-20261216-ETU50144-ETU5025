@@ -47,4 +47,19 @@ $router->group('', function (Router $router) use ($app) {
         (new CooperativeController($app))->afficherListeInterventions();
     });
 
+    // Disponibilité des tracteurs
+    $router->get('/disponibilite', function () use ($app) {
+        (new CooperativeController($app))->afficherDisponibilite();
+    });
+
+    // Bénéfices
+    $router->get('/benefices', function () use ($app) {
+        (new CooperativeController($app))->afficherBenefices();
+    });
+
+    // Bilan mensuel
+    $router->get('/bilan-mensuel', function () use ($app) {
+        (new CooperativeController($app))->afficherBilanMensuel();
+    });
+
 }, [SecurityHeadersMiddleware::class]);

@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
         <a class="navbar-brand fw-bold" href="/interventions">Coopérative Tracteurs</a>
@@ -22,10 +21,8 @@
     </div>
 </nav>
 <div class="container py-5">
-
     <div class="row justify-content-center">
         <div class="col-lg-7">
-
             <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white">
                     <h4 class="mb-0">Modifier les pourcentages de salaire</h4>
@@ -71,11 +68,8 @@
 
                 </div>
             </div>
-
         </div>
     </div>
-
 </div>
-
 </body>
 </html>

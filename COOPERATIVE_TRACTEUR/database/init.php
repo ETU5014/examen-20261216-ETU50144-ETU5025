@@ -1,9 +1,7 @@
 <?php
 
 // Création de la base SQLite : php database/init.php
-
 try {
-
     // 1. CONNEXION SQLITE
 
     $pdo = new PDO('sqlite:' . __DIR__ . '/cooperative.sqlite');
@@ -15,6 +13,13 @@ try {
 
 
     // 2. CREATION DES TABLES
+    // PARCELLES
+    $pdo->exec("CREATE TABLE IF NOT EXISTS parcelles (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nom TEXT NOT NULL UNIQUE,
+        surface_hectares NUMERIC NOT NULL CHECK (surface_hectares > 0),
+        description TEXT
+    )");
 
     // TRACTEURS
     $pdo->exec("CREATE TABLE IF NOT EXISTS tracteurs (
@@ -25,7 +30,6 @@ try {
         recette_minimum NUMERIC NOT NULL
     )");
 
-
     // CHAUFFEURS
     $pdo->exec("CREATE TABLE IF NOT EXISTS chauffeurs (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -33,7 +37,6 @@ try {
         prenom TEXT NOT NULL,
         telephone TEXT
     )");
-
 
     // AFFECTATIONS : chauffeur et tracteur pour une journée
     $pdo->exec("CREATE TABLE IF NOT EXISTS affectations (
@@ -59,6 +62,8 @@ try {
         surface_hectares NUMERIC NOT NULL,
         recette NUMERIC NOT NULL,
         cout_gasoil NUMERIC NOT NULL,
+        parcelle_id INTEGER,
+        FOREIGN KEY (parcelle_id) REFERENCES parcelles(id),
 
         FOREIGN KEY (affectation_id) REFERENCES affectations(id),
 
@@ -108,9 +113,7 @@ try {
         FOREIGN KEY (parametre_id) REFERENCES parametres_salaire(id)
     )");
 
-
     // 3. INSERTION DES DONNEES DE TEST
-
     $nombre = $pdo->query(
         'SELECT COUNT(*) FROM tracteurs'
     )->fetchColumn();
@@ -230,3 +233,20 @@ try {
 
     echo 'Erreur SQLite : ' . $e->getMessage();
 }
+
+$pdo->exec("
+    INSERT INTO parcelles (nom, surface_hectares, description)
+    VALUES
+    ('Parcelle A', 2.5, 'Parcelle de test'),
+    ('Parcelle B', 1.5, 'Parcelle de test'),
+    ('Parcelle C', 3.0, 'Parcelle de test'),
+    ('Parcelle D', 2.0, 'Parcelle de test'),
+    ('Parcelle E', 2.5, 'Parcelle de test'),
+    ('Parcelle F', 1.0, 'Parcelle de test'),
+    ('Parcelle G', 3.5, 'Parcelle de test'),
+    ('Parcelle H', 2.0, 'Parcelle de test'),
+    ('Parcelle I', 2.5, 'Parcelle de test'),
+    ('Parcelle J', 3.0, 'Parcelle de test')
+");
+
+// /opt/lampp/bin/php -S localhost:8000 -t public

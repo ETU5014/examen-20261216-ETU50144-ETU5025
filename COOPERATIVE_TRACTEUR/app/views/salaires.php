@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
         <a class="navbar-brand fw-bold" href="/interventions">Coopérative Tracteurs</a>
@@ -18,6 +17,9 @@
             <a class="nav-link" href="/journalier">Activités</a>
             <a class="nav-link active" href="/salaires">Salaires</a>
             <a class="nav-link" href="/parametres">Paramètres</a>
+            <a href="/disponibilite">Disponibilité</a>
+<a href="/benefices">Bénéfices</a>
+<a href="/bilan-mensuel">Bilan mensuel</a>
         </div>
     </div>
 </nav>

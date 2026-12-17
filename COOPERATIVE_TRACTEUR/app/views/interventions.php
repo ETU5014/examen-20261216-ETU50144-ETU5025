@@ -9,16 +9,17 @@
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<nav class="navbar">
     <div class="container">
-        <a class="navbar-brand fw-bold" href="/interventions">Coopérative Tracteurs</a>
-
-        <div class="navbar-nav ms-auto">
-            <a class="nav-link active" href="/interventions">Interventions</a>
-            <a class="nav-link" href="/journalier">Activités</a>
-            <a class="nav-link" href="/salaires">Salaires</a>
-            <a class="nav-link" href="/parametres">Paramètres</a>
+        <a href="/interventions" class="navbar-brand">Coopérative Agricole</a>
+        
+        <div class="navbar-nav">
+            <a href="/interventions" class="nav-link">Interventions</a>
+            <a href="/liste-interventions" class="nav-link">Historique</a>
+            <a href="/journalier" class="nav-link">Activités</a>
+            <a href="/salaires" class="nav-link">Salaires</a>
+            <a href="/benefices" class="nav-link">Bénéfices</a>
+            <a href="/bilan-mensuel" class="nav-link">Bilan mensuel</a>
         </div>
     </div>
 </nav>
@@ -73,7 +74,19 @@
 
                         <div class="mb-3">
                             <label class="form-label">Surface (hectares) :</label>
-                            <input type="number" name="surface_hectares" step="0.01" class="form-control" required>
+                            <div class="mb-3">
+                    <label for="parcelle_id" class="form-label">Parcelle</label>
+                        <select name="parcelle_id" id="parcelle_id" class="form-select" required>
+                            <option value="">Choisir une parcelle</option>
+
+                            <?php foreach ($parcelles as $parcelle): ?>
+                                <option value="<?= $parcelle['id'] ?>">
+                                    <?= htmlspecialchars($parcelle['nom']) ?>
+                                    - <?= htmlspecialchars($parcelle['surface_hectares']) ?> ha
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
                         </div>
 
                         <div class="mb-3">
@@ -94,11 +107,8 @@
 
                 </div>
             </div>
-
         </div>
     </div>
-
 </div>
-
 </body>
 </html>
